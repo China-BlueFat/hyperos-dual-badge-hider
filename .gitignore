@@ -1,0 +1,8 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.idsig
+app/src/main/assets/*.so
+.DS_Store
+Thumbs.db

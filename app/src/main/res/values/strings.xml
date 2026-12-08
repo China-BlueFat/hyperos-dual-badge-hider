@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">双开角标隐藏</string>
+    <string name="module_description">隐藏 HyperOS 4 桌面双开应用图标左下角的双开角标</string>
+</resources>

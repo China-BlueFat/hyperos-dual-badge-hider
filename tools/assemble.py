@@ -13,7 +13,13 @@ def main():
     with zipfile.ZipFile(base) as zin, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
             zi = zipfile.ZipInfo(item.filename, date_time=item.date_time)
-            zi.compress_type = zipfile.ZIP_DEFLATED
+            # targetSdk >= 30 requires resources.arsc to be stored uncompressed.
+            # Native libs must also be stored (and later 16KB-aligned by zipalign).
+            zi.compress_type = (
+                zipfile.ZIP_STORED
+                if item.filename == "resources.arsc" or item.filename.startswith("lib/")
+                else zipfile.ZIP_DEFLATED
+            )
             zi.external_attr = item.external_attr
             zout.writestr(zi, zin.read(item.filename))
         for name in names:
